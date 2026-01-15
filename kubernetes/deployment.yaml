@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quarkus-exemplo1
+  labels:
+    app: quarkus-exemplo1
+    version: v1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: quarkus-exemplo1
+  template:
+    metadata:
+      labels:
+        app: quarkus-exemplo1
+        version: v1
+    spec:
+      containers:
+      - name: quarkus-api
+        image: quarkus-exemplo1:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8888
+          name: http
+          protocol: TCP
+        env:
+        - name: JAVA_OPTS
+          value: "-Djava.util.logging.manager=org.jboss.logmanager.LogManager -Dnet.bytebuddy.experimental=true"
+        - name: QUARKUS_HTTP_PORT
+          value: "8888"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /api/produtos?page=0&size=1
+            port: 8888
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /api/produtos?page=0&size=1
+            port: 8888
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: quarkus-exemplo1-service
+  labels:
+    app: quarkus-exemplo1
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 8888
+    protocol: TCP
+    name: http
+  selector:
+    app: quarkus-exemplo1

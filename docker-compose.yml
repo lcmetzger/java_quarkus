@@ -1,0 +1,17 @@
+services:
+  quarkus-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: quarkus-exemplo1
+    ports:
+      - "8888:8888"
+    environment:
+      - QUARKUS_HTTP_PORT=8888
+    networks:
+      - quarkus-network
+    restart: unless-stopped
+
+networks:
+  quarkus-network:
+    driver: bridge

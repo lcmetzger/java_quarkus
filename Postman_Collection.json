@@ -1,0 +1,272 @@
+{
+	"info": {
+		"_postman_id": "quarkus-exemplo-collection",
+		"name": "Quarkus Exemplo - CRUD Completo",
+		"description": "Coleção completa de endpoints para teste da aplicação Quarkus",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Produtos - CRUD",
+			"item": [
+				{
+					"name": "1. Listar Todos os Produtos (com Paginação)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8888/api/produtos?page=0&size=10",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8888",
+							"path": ["api", "produtos"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0",
+									"description": "Número da página (começa em 0)"
+								},
+								{
+									"key": "size",
+									"value": "10",
+									"description": "Tamanho da página"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "2. Buscar Produto por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8888/api/produtos/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8888",
+							"path": ["api", "produtos", "1"]
+						}
+					}
+				},
+				{
+					"name": "3. Buscar Produtos por Categoria (com Paginação)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8888/api/produtos/categoria/Periféricos?page=0&size=10",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8888",
+							"path": ["api", "produtos", "categoria", "Periféricos"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0",
+									"description": "Número da página (começa em 0)"
+								},
+								{
+									"key": "size",
+									"value": "10",
+									"description": "Tamanho da página"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "4. Buscar Produtos por Nome (com Paginação)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8888/api/produtos/buscar?nome=Mouse&page=0&size=10",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8888",
+							"path": ["api", "produtos", "buscar"],
+							"query": [
+								{
+									"key": "nome",
+									"value": "Mouse",
+									"description": "Nome do produto a buscar"
+								},
+								{
+									"key": "page",
+									"value": "0",
+									"description": "Número da página (começa em 0)"
+								},
+								{
+									"key": "size",
+									"value": "10",
+									"description": "Tamanho da página"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "5. Criar Novo Produto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Smartphone Samsung\",\n  \"descricao\": \"Smartphone Samsung Galaxy S23\",\n  \"preco\": 3499.90,\n  \"quantidadeEstoque\": 25,\n  \"categoria\": \"Eletrônicos\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8888/api/produtos",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8888",
+							"path": ["api", "produtos"]
+						}
+					}
+				},
+				{
+					"name": "6. Atualizar Produto",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Smartphone Samsung Atualizado\",\n  \"descricao\": \"Smartphone Samsung Galaxy S23 Ultra\",\n  \"preco\": 3999.90,\n  \"quantidadeEstoque\": 20,\n  \"categoria\": \"Eletrônicos\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8888/api/produtos/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8888",
+							"path": ["api", "produtos", "1"]
+						}
+					}
+				},
+				{
+					"name": "7. Deletar Produto",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8888/api/produtos/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8888",
+							"path": ["api", "produtos", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Relatórios",
+			"item": [
+				{
+					"name": "8. Relatório Geral",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8888/api/relatorios/geral",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8888",
+							"path": ["api", "relatorios", "geral"]
+						}
+					}
+				},
+				{
+					"name": "9. Relatório Estoque Baixo",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8888/api/relatorios/estoque-baixo?limite=10",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8888",
+							"path": ["api", "relatorios", "estoque-baixo"],
+							"query": [
+								{
+									"key": "limite",
+									"value": "10"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "10. Relatório por Categoria",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8888/api/relatorios/categoria/Periféricos",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8888",
+							"path": ["api", "relatorios", "categoria", "Periféricos"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Downloads",
+			"item": [
+				{
+					"name": "11. Download CSV de Produtos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8888/api/download/produtos-csv",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8888",
+							"path": ["api", "download", "produtos-csv"]
+						}
+					}
+				},
+				{
+					"name": "12. Download TXT de Produtos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8888/api/download/produtos-txt",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8888",
+							"path": ["api", "download", "produtos-txt"]
+						}
+					}
+				},
+				{
+					"name": "13. Download Exemplo JSON",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8888/api/download/exemplo-json",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8888",
+							"path": ["api", "download", "exemplo-json"]
+						}
+					}
+				}
+			]
+		}
+	]
+}

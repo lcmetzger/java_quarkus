@@ -1,0 +1,56 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+target/
+!target/quarkus-app/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+*.swp
+*.swo
+*~
+
+# Documentação
+README.md
+*.md
+!OTIMIZACAO_DOCKER.md
+
+# Scripts de build
+build-docker.sh
+deploy-k8s.sh
+
+# Docker
+Dockerfile*
+docker-compose.yml
+.dockerignore
+
+# Kubernetes
+kubernetes/
+*.yaml
+*.yml
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testes
+src/test/
+
+# Outros
+*.tmp
+*.bak
+*.cache
